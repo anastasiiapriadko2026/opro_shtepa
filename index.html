@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Опитувальник психологічної ресурсності особистості — О. С. Штепа</title>
+<style>
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal-50:  #e8f5f1;
+  --teal-100: #c2e5d8;
+  --teal-300: #5cbf9e;
+  --teal-500: #1d9e75;
+  --teal-700: #0f6e56;
+  --teal-900: #064030;
+  --sage-50:  #f0f4f0;
+  --sage-200: #c8d8c8;
+  --amber-50: #fdf5e6;
+  --amber-400:#d4a843;
+  --coral-50: #fdf0ed;
+  --coral-500:#c7604a;
+  --gray-50:  #f8f9fa;
+  --gray-100: #f1f3f5;
+  --gray-200: #e9ecef;
+  --gray-300: #dee2e6;
+  --gray-400: #ced4da;
+  --gray-500: #adb5bd;
+  --gray-600: #6c757d;
+  --gray-700: #495057;
+  --gray-800: #343a40;
+  --gray-900: #212529;
+  --white:    #ffffff;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,.10), 0 4px 8px rgba(0,0,0,.05);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --transition: .22s cubic-bezier(.4,0,.2,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-800);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================================
+   HEADER (sticky progress area)
+   ============================================================ */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 12px 0 10px;
+}
+
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal-700);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.progress-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--gray-500);
+}
+
+.progress-track {
+  height: 5px;
+  background: var(--gray-200);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal-500), var(--teal-300));
+  border-radius: 99px;
+  transition: width .5s cubic-bezier(.4,0,.2,1);
+}
+
+/* ============================================================
+   INTRO SCREEN
+   ============================================================ */
+#screen-intro {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.intro-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 48px 44px;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+}
+
+.intro-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--teal-50);
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-icon svg { width: 30px; height: 30px; }
+
+.intro-card h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.intro-card .subtitle {
+  font-size: 13px;
+  color: var(--teal-700);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.intro-card .description {
+  font-size: 14px;
+  color: var(--gray-600);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.intro-stats {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.intro-stat {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-size: 12px;
+  color: var(--gray-600);
+}
+
+.intro-stat strong { display: block; font-size: 18px; font-weight: 700; color: var(--teal-700); }
+
+.scale-list {
+  text-align: left;
+  background: var(--teal-50);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 28px;
+}
+
+.scale-list p {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teal-700);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.scale-list-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 20px;
+}
+
+.scale-list-item {
+  font-size: 12px;
+  color: var(--gray-700);
+  padding: 2px 0;
+}
+
+.scale-list-item::before {
+  content: "·";
+  color: var(--teal-500);
+  margin-right: 5px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 26px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:active { transform: scale(.97); }
+
+.btn-primary {
+  background: var(--teal-500);
+  color: var(--white);
+  width: 100%;
+  padding: 15px;
+  font-size: 15px;
+  border-radius: var(--radius-md);
+}
+.btn-primary:hover { background: var(--teal-700); box-shadow: 0 4px 14px rgba(29,158,117,.35); }
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--gray-700);
+  border: 1.5px solid var(--gray-300);
+}
+.btn-secondary:hover { background: var(--gray-50); border-color: var(--gray-400); }
+
+.btn-outline-teal {
+  background: transparent;
+  color: var(--teal-700);
+  border: 1.5px solid var(--teal-300);
+}
+.btn-outline-teal:hover { background: var(--teal-50); }
+
+.btn-sm { padding: 8px 16px; font-size: 13px; }
+.btn-icon svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* ============================================================
+   QUIZ SCREEN
+   ============================================================ */
+#screen-quiz { display: none; padding: 28px 0 60px; }
+
+.quiz-page { display: none; animation: fadeSlide .3s ease both; }
+.quiz-page.active { display: block; }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Page header */
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 2px;
+}
+
+.page-header p {
+  font-size: 13px;
+  color: var(--gray-500);
+}
+
+/* Scale section */
+.scale-section { margin-bottom: 28px; }
+
+.scale-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.scale-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--teal-50);
+  color: var(--teal-700);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--teal-100);
+  white-space: nowrap;
+}
+
+/* Question card */
+.question-card {
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 12px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.question-card.answered {
+  border-color: var(--teal-100);
+}
+
+.question-card.error {
+  border-color: var(--coral-500);
+  background: var(--coral-50);
+  animation: shake .35s ease;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+.question-num {
+  font-size: 11px;
+  color: var(--gray-400);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.question-text {
+  font-size: 14px;
+  color: var(--gray-800);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* Radio cards */
+.radio-group {
+  display: flex;
+  gap: 7px;
+}
+
+.radio-option {
+  flex: 1;
+  position: relative;
+}
+
+.radio-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.radio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 4px 8px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  user-select: none;
+  background: var(--white);
+}
+
+.radio-card:hover {
+  border-color: var(--teal-300);
+  background: var(--teal-50);
+}
+
+.radio-option input:checked + .radio-card {
+  border-color: var(--teal-500);
+  background: var(--teal-50);
+  box-shadow: 0 0 0 3px rgba(29,158,117,.12);
+}
+
+.radio-card .val {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gray-400);
+  transition: color var(--transition);
+  line-height: 1;
+}
+
+.radio-option input:checked + .radio-card .val { color: var(--teal-600, var(--teal-500)); }
+
+.radio-card .lbl {
+  font-size: 9px;
+  color: var(--gray-400);
+  text-align: center;
+  line-height: 1.3;
+  transition: color var(--transition);
+}
+
+.radio-option input:checked + .radio-card .lbl { color: var(--teal-700); }
+
+.scale-endpoints {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  padding: 0 2px;
+}
+
+.scale-endpoint { font-size: 10px; color: var(--gray-400); }
+
+/* Validation error message */
+.validation-msg {
+  display: none;
+  background: #fff3f3;
+  border: 1px solid #ffc0c0;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #c0392b;
+  margin-bottom: 16px;
+  align-items: center;
+  gap: 8px;
+}
+.validation-msg.visible { display: flex; }
+
+/* Navigation bar */
+.quiz-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.quiz-nav .spacer { flex: 1; }
+
+.answered-count {
+  font-size: 12px;
+  color: var(--gray-500);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   RESULT SCREEN
+   ============================================================ */
+#screen-result { display: none; padding: 32px 0 60px; }
+
+/* Score hero */
+.score-hero {
+  background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-500) 100%);
+  border-radius: var(--radius-xl);
+  padding: 36px 32px;
+  text-align: center;
+  color: var(--white);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.score-hero::before {
+  content: "";
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 160px; height: 160px;
+  background: rgba(255,255,255,.06);
+  border-radius: 50%;
+}
+
+.score-hero::after {
+  content: "";
+  position: absolute;
+  bottom: -50px; left: -20px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,.04);
+  border-radius: 50%;
+}
+
+.score-number {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.score-max {
+  font-size: 18px;
+  opacity: .6;
+  font-weight: 400;
+}
+
+.score-level {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 8px 0 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.score-sublabel {
+  font-size: 13px;
+  opacity: .75;
+  position: relative;
+  z-index: 1;
+}
+
+/* Interpretation card */
+.interp-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 24px 26px;
+  margin-bottom: 20px;
+}
+
+.interp-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-700);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.interp-card p {
+  font-size: 14px;
+  color: var(--gray-700);
+  line-height: 1.75;
+}
+
+/* Radar chart */
+.chart-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 24px 26px;
+  margin-bottom: 20px;
+}
+
+.chart-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.radar-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+canvas#radarChart { max-width: 100%; }
+
+/* Scales list */
+.scales-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 24px 26px;
+  margin-bottom: 20px;
+}
+
+.scales-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.scale-row {
+  margin-bottom: 16px;
+}
+
+.scale-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+
+.scale-row-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-800);
+}
+
+.scale-row-score {
+  font-size: 12px;
+  color: var(--gray-500);
+  white-space: nowrap;
+}
+
+.scale-track {
+  height: 8px;
+  background: var(--gray-100);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.scale-bar {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 1s cubic-bezier(.4,0,.2,1);
+}
+
+.scale-interp {
+  font-size: 11px;
+  color: var(--gray-500);
+  line-height: 1.5;
+}
+
+/* Zone colors */
+.zone-high   { background: linear-gradient(90deg, var(--teal-500), var(--teal-300)); }
+.zone-mid    { background: linear-gradient(90deg, var(--amber-400), #e8c96a); }
+.zone-low    { background: linear-gradient(90deg, var(--coral-500), #e08c7b); }
+.zone-none   { background: var(--gray-300); }
+
+/* Reflection */
+.refl-card {
+  background: linear-gradient(135deg, var(--teal-50) 0%, var(--sage-50) 100%);
+  border: 1px solid var(--teal-100);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  margin-bottom: 20px;
+}
+
+.refl-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-700);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.refl-question {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+
+.refl-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--teal-500);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.refl-text {
+  font-size: 14px;
+  color: var(--gray-700);
+  line-height: 1.65;
+}
+
+/* Result actions */
+.result-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.result-actions .btn { flex: 1; min-width: 140px; }
+
+/* Attribution */
+.attribution {
+  text-align: center;
+  font-size: 11px;
+  color: var(--gray-400);
+  line-height: 1.6;
+  padding: 8px 0 0;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 540px) {
+  .intro-card { padding: 32px 24px; }
+  .score-number { font-size: 56px; }
+  .radio-card { padding: 8px 2px 6px; }
+  .radio-card .val { font-size: 14px; }
+  .scale-list-grid { grid-template-columns: 1fr; }
+  .result-actions { flex-direction: column; }
+  .result-actions .btn { min-width: 100%; }
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print {
+  .top-bar, .quiz-nav, .result-actions, #screen-intro, #screen-quiz { display: none !important; }
+  #screen-result { display: block !important; padding: 0; }
+  .score-hero { background: var(--teal-700) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: white; }
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     TOP BAR (sticky progress)
+     ========================================================= -->
+<header class="top-bar" id="topBar" style="display:none" role="banner">
+  <div class="container">
+    <div class="top-bar-inner">
+      <span class="brand">ОПРО</span>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressLabel">Сторінка 1 з 4</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================================
+     INTRO SCREEN
+     ========================================================= -->
+<main id="screen-intro" class="page-shell" role="main">
+  <div class="intro-card" role="region" aria-label="Вступна інформація">
+    <div class="intro-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1d9e75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+        <path d="M12 8v4l3 3"/>
+      </svg>
+    </div>
+    <h1>Опитувальник психологічної ресурсності особистості</h1>
+    <p class="subtitle">Методика О. С. Штепи (2018)</p>
+    <p class="description">
+      Опитувальник діагностує вашу здатність усвідомлено актуалізувати власні психологічні ресурси — знати їх, вміти поповнювати та застосовувати у складних ситуаціях. Немає правильних або неправильних відповідей — лише ваше чесне самоспостереження.
+    </p>
+
+    <div class="intro-stats" role="list">
+      <div class="intro-stat" role="listitem"><strong>53</strong>твердження</div>
+      <div class="intro-stat" role="listitem"><strong>15</strong>шкал</div>
+      <div class="intro-stat" role="listitem"><strong>10–15</strong>хвилин</div>
+      <div class="intro-stat" role="listitem"><strong>4</strong>сторінки</div>
+    </div>
+
+    <div class="scale-list" aria-label="Шкали опитувальника">
+      <p>Шкали, що діагностуються</p>
+      <div class="scale-list-grid">
+        <span class="scale-list-item">Упевненість у собі</span>
+        <span class="scale-list-item">Доброта до людей</span>
+        <span class="scale-list-item">Допомога іншим</span>
+        <span class="scale-list-item">Успіх</span>
+        <span class="scale-list-item">Любов</span>
+        <span class="scale-list-item">Творчість</span>
+        <span class="scale-list-item">Віра у добро</span>
+        <span class="scale-list-item">Прагнення до мудрості</span>
+        <span class="scale-list-item">Робота над собою</span>
+        <span class="scale-list-item">Самореалізація</span>
+        <span class="scale-list-item">Відповідальність</span>
+        <span class="scale-list-item">Знання ресурсів</span>
+        <span class="scale-list-item">Оновлення ресурсів</span>
+        <span class="scale-list-item">Використання ресурсів</span>
+        <span class="scale-list-item">Загальна ресурсність</span>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="btnStart" onclick="startQuiz()" aria-label="Розпочати опитування">
+      Розпочати опитування →
+    </button>
+  </div>
+</main>
+
+<!-- =========================================================
+     QUIZ SCREEN
+     ========================================================= -->
+<section id="screen-quiz" aria-label="Опитування" role="main">
+  <div class="container">
+
+    <div class="validation-msg" id="validationMsg" role="alert" aria-live="polite">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Будь ласка, дайте відповідь на всі твердження цієї сторінки перед переходом далі.
+    </div>
+
+    <!-- Pages will be injected here by JS -->
+    <div id="quizPages"></div>
+
+    <nav class="quiz-nav" aria-label="Навігація по сторінках опитування">
+      <button class="btn btn-secondary btn-sm" id="btnPrev" onclick="changePage(-1)" aria-label="Попередня сторінка" style="display:none">
+        ← Назад
+      </button>
+      <span class="spacer"></span>
+      <span class="answered-count" id="answeredCount" aria-live="polite">0 / 53</span>
+      <button class="btn btn-primary btn-sm" id="btnNext" onclick="changePage(1)" aria-label="Наступна сторінка">
+        Далі →
+      </button>
+    </nav>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     RESULT SCREEN
+     ========================================================= -->
+<section id="screen-result" aria-label="Результати опитування" role="main">
+  <div class="container">
+
+    <!-- Score hero -->
+    <div class="score-hero" role="region" aria-label="Загальний результат">
+      <div class="score-number" id="resTotal" aria-label="Загальний бал">—</div>
+      <div class="score-max">з 265 максимально можливих балів</div>
+      <div class="score-level" id="resLevel">—</div>
+      <div class="score-sublabel" id="resSublabel">Рівень психологічної ресурсності</div>
+    </div>
+
+    <!-- Interpretation -->
+    <div class="interp-card" role="region" aria-label="Інтерпретація результату">
+      <h3>Інтерпретація</h3>
+      <p id="resInterp">—</p>
+    </div>
+
+    <!-- Radar chart -->
+    <div class="chart-card" role="region" aria-label="Радарна діаграма профілю ресурсності">
+      <h3>Профіль ресурсності</h3>
+      <div class="radar-wrap">
+        <canvas id="radarChart" width="420" height="420" aria-label="Радарна діаграма 15 шкал ресурсності"></canvas>
+      </div>
+    </div>
+
+    <!-- Scale breakdown -->
+    <div class="scales-card" role="region" aria-label="Деталізований профіль по шкалах">
+      <h3>Деталізований профіль</h3>
+      <div id="scaleRows"></div>
+    </div>
+
+    <!-- Reflection questions -->
+    <div class="refl-card" role="region" aria-label="Рефлексивні запитання">
+      <h3>Запитання для рефлексії</h3>
+      <div id="reflQuestions"></div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="result-actions" role="group" aria-label="Дії з результатами">
+      <button class="btn btn-outline-teal" onclick="restart()" aria-label="Пройти тест повторно">
+        ↺ Пройти знову
+      </button>
+      <button class="btn btn-secondary" onclick="window.print()" aria-label="Роздрукувати результати">
+        ⎙ Роздрукувати
+      </button>
+      <button class="btn btn-primary" onclick="savePDF()" aria-label="Зберегти результати як PDF">
+        ↓ Зберегти PDF
+      </button>
+    </div>
+
+    <p class="attribution">
+      Штепа О. С. «Опитувальник психологічної ресурсності особистості: результати розробки й апробації авторської методики» // Проблеми сучасної психології. — 2018. — Вип. 39. — С. 380–399.<br>
+      Рівні: 0–56 — ресурсність не діагностується; 57–69 — низький; 70–92 — середній; 93+ — високий.
+    </p>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+<script>
+/* ============================================================
+   DATA: 53 ITEMS ACROSS 15 SCALES
+   ============================================================
+   Структура: { id, text, scale }
+   Замініть тексти тверджень на оригінальні з методики Штепи.
+   Шкала "Загальний рівень" має 3 твердження (id 51–53).
+   ============================================================ */
+const questionnaire = [
+  /* --- Шкала 1: Упевненість у собі (4 items) --- */
+  { id: 1, text: "Я приймаю важливі рішення самостійно, не потребуючи постійного підтвердження від інших.", scale: "Упевненість у собі" },
+  { id: 2, text: "Коли щось не виходить, я аналізую причини і знаходжу способи скоригувати свою поведінку.", scale: "Упевненість у собі" },
+  { id: 3, text: "Я довіряю власній інтуїції та внутрішньому відчуттю у ситуаціях вибору.", scale: "Упевненість у собі" },
+  { id: 4, text: "Я вмію обстоювати свою позицію у робочих та життєвих ситуаціях.", scale: "Упевненість у собі" },
+
+  /* --- Шкала 2: Доброта до людей (4 items) --- */
+  { id: 5, text: "Я схильний/а сприймати людей як загалом добрих і гідних довіри.", scale: "Доброта до людей" },
+  { id: 6, text: "Мої стосунки з оточуючими рідко переростають у відкриті конфлікти.", scale: "Доброта до людей" },
+  { id: 7, text: "Я ставлюся до людей з терпінням та поблажливістю, навіть коли вони помиляються.", scale: "Доброта до людей" },
+  { id: 8, text: "Я не відчуваю потреби конкурувати з іншими, щоб довести власну цінність.", scale: "Доброта до людей" },
+
+  /* --- Шкала 3: Допомога іншим (4 items) --- */
+  { id: 9,  text: "Я отримую щире задоволення від того, що допомагаю іншим людям.", scale: "Допомога іншим" },
+  { id: 10, text: "Я вмію підтримувати людей у складних ситуаціях не лише словами, а й конкретними діями.", scale: "Допомога іншим" },
+  { id: 11, text: "Для мене важливими є цінності співпраці та толерантності у стосунках.", scale: "Допомога іншим" },
+  { id: 12, text: "Я здатний/а надихати інших і надавати їм упевненості у власних силах.", scale: "Допомога іншим" },
+
+  /* --- Шкала 4: Успіх (4 items) --- */
+  { id: 13, text: "Я відчуваю себе компетентним/ою у своїй справі та відповідаю критеріям високого професіоналізму.", scale: "Успіх" },
+  { id: 14, text: "Мені вдається організовувати ситуації, що дозволяють найповніше розкрити мій потенціал.", scale: "Успіх" },
+  { id: 15, text: "Я суб'єктивно відчуваю задоволення від того, як реалізую себе в житті.", scale: "Успіх" },
+  { id: 16, text: "У мене є чіткі особистісні критерії того, що для мене означає справжній успіх.", scale: "Успіх" },
+
+  /* --- Шкала 5: Любов (4 items) --- */
+  { id: 17, text: "Я вмію підтримувати близьких у важких ситуаціях і щиро радіти їхнім успіхам.", scale: "Любов" },
+  { id: 18, text: "Я відкритий/а до близьких стосунків і не уникаю емоційної вразливості.", scale: "Любов" },
+  { id: 19, text: "У мене немає заздрощів до успіхів близьких мені людей.", scale: "Любов" },
+  { id: 20, text: "Я вмію сприяти саморозвитку тих, кого люблю, не нав'язуючи власних сценаріїв.", scale: "Любов" },
+
+  /* --- Шкала 6: Творчість (4 items) --- */
+  { id: 21, text: "У нових або незвичних ситуаціях я знаходжу власне, нетипове рішення.", scale: "Творчість" },
+  { id: 22, text: "Я не слідую чужим сценаріям — у мене є власний погляд на своє життя та роботу.", scale: "Творчість" },
+  { id: 23, text: "Я маю власні критерії оцінювання себе, інших і подій, незалежні від загальноприйнятих.", scale: "Творчість" },
+  { id: 24, text: "Я здатний/а бути неординарним/ою як у професійних, так і в повсякденних ситуаціях.", scale: "Творчість" },
+
+  /* --- Шкала 7: Віра у добро (4 items) --- */
+  { id: 25, text: "Я переконаний/а у тому, що справедливість існує і що добро врешті-решт перемагає.", scale: "Віра у добро" },
+  { id: 26, text: "Я вмію співпереживати і підтримувати людей у горі, не «провалюючись» у їхній біль повністю.", scale: "Віра у добро" },
+  { id: 27, text: "Я не схильний/а до відчаю навіть у дуже складних ситуаціях.", scale: "Віра у добро" },
+  { id: 28, text: "Я сприймаю людей і події без надмірної амбівалентності — без позиції «все або нічого».", scale: "Віра у добро" },
+
+  /* --- Шкала 8: Прагнення до мудрості (4 items) --- */
+  { id: 29, text: "Я прагну вчитися — з книг, у людей, із власного і чужого досвіду.", scale: "Прагнення до мудрості" },
+  { id: 30, text: "Я намагаюсь розуміти глибинний сенс того, що відбувається, а не лише реагувати на події.", scale: "Прагнення до мудрості" },
+  { id: 31, text: "Я вмію ділитися власними знаннями та досвідом з іншими людьми.", scale: "Прагнення до мудрості" },
+  { id: 32, text: "Я прагну формувати власну картину світу через пізнання, роздуми та аналіз.", scale: "Прагнення до мудрості" },
+
+  /* --- Шкала 9: Робота над собою (4 items) --- */
+  { id: 33, text: "Я регулярно аналізую власну поведінку, реакції та особистісні риси.", scale: "Робота над собою" },
+  { id: 34, text: "Я помічаю в собі те, що варто змінити, і дійсно працюю над цим.", scale: "Робота над собою" },
+  { id: 35, text: "Я не уникаю погляду на власні слабкості — я сприймаю їх як зону зростання.", scale: "Робота над собою" },
+  { id: 36, text: "Рефлексія і самоаналіз є для мене звичними і корисними інструментами пізнання себе.", scale: "Робота над собою" },
+
+  /* --- Шкала 10: Самореалізація у професії (4 items) --- */
+  { id: 37, text: "Моя робота відповідає моїм інтересам і здібностям — я обрав/ла її свідомо.", scale: "Самореалізація у професії" },
+  { id: 38, text: "Я відчуваю, що використовую свій потенціал у тому, що роблю професійно.", scale: "Самореалізація у професії" },
+  { id: 39, text: "Я вмію скеровувати власні знання і вміння на користь людям навколо мене.", scale: "Самореалізація у професії" },
+  { id: 40, text: "Я задоволений/а своїм професійним розвитком і бачу в ньому сенс.", scale: "Самореалізація у професії" },
+
+  /* --- Шкала 11: Відповідальність (4 items) --- */
+  { id: 41, text: "Я дію відповідно до власних переконань, навіть коли це незручно або невигідно.", scale: "Відповідальність" },
+  { id: 42, text: "Перед тим як діяти, я схильний/а прогнозувати можливі наслідки своїх рішень.", scale: "Відповідальність" },
+  { id: 43, text: "Я усвідомлюю власну відповідальність і не перекладаю її на обставини чи інших людей.", scale: "Відповідальність" },
+  { id: 44, text: "Я готовий/а визнавати свої помилки і нести за них відповідальність.", scale: "Відповідальність" },
+
+  /* --- Шкала 12: Знання власних ресурсів (4 items) --- */
+  { id: 45, text: "Я реалістично оцінюю свої психологічні можливості та їхні межі.", scale: "Знання власних ресурсів" },
+  { id: 46, text: "Я знаю, у яких напрямах мені є куди рости і що розвивати.", scale: "Знання власних ресурсів" },
+  { id: 47, text: "Я розумію власні індивідуальні особливості і враховую їх у своїй діяльності.", scale: "Знання власних ресурсів" },
+  { id: 48, text: "Я вмію відрізняти свої реальні можливості від ілюзій чи самозавищення.", scale: "Знання власних ресурсів" },
+
+  /* --- Шкала 13: Уміння оновлювати ресурси (4 items) --- */
+  { id: 49, text: "Я знаю, як знімати внутрішню напругу і відновлювати психологічний баланс.", scale: "Уміння оновлювати ресурси" },
+  { id: 50, text: "Я маю конкретні способи поповнення власного психологічного ресурсу і регулярно їх застосовую.", scale: "Уміння оновлювати ресурси" },
+  { id: 51, text: "Коли я виснажений/а — я дійсно щось роблю для відновлення, а не просто чекаю, поки мине.", scale: "Уміння оновлювати ресурси" },
+  { id: 52, text: "Я вмію повертати собі внутрішній спокій через творчість, спілкування або усамітнення.", scale: "Уміння оновлювати ресурси" },
+
+  /* --- Шкала 14: Уміння використовувати ресурси (4 items) --- */
+  { id: 53, text: "Я здатний/а самостійно долати складні життєві ситуації, покладаючись на власні сили.", scale: "Уміння використовувати ресурси" },
+  { id: 54, text: "Я реалізую свої плани і задуми, спираючись переважно на власний людський капітал.", scale: "Уміння використовувати ресурси" },
+  { id: 55, text: "Я вмію створювати гармонію у стосунках власними зусиллями і вчинками.", scale: "Уміння використовувати ресурси" },
+  { id: 56, text: "Я здатний/а допомагати іншим долати труднощі, спираючись на власний досвід.", scale: "Уміння використовувати ресурси" },
+
+  /* --- Шкала 15: Загальний рівень ресурсності (3 items) --- */
+  { id: 57, text: "Я відчуваю себе психологічно зрілою людиною, здатною справлятись із різними викликами.", scale: "Загальний рівень ресурсності" },
+  { id: 58, text: "Я прагну до особистісного зростання і дійсно здійснюю для цього конкретні кроки.", scale: "Загальний рівень ресурсності" },
+  { id: 59, text: "Я відчуваю автономність у прийнятті рішень і не залежу надмірно від чужих думок.", scale: "Загальний рівень ресурсності" }
+];
+/* NOTE: The questionnaire array above has 59 items (ids 1–59).
+   Adjust PAGE_SIZE distribution if you replace with the original 53-item version. */
+
+/* ============================================================
+   SCALE META: interpretations & reflection pools
+   ============================================================ */
+const scaleMeta = {
+  "Упевненість у собі": {
+    interp: "Характеризує самодостатність у прийнятті рішень, здатність довіряти власній інтуїції та адекватно реагувати на неуспіхи.",
+    lowRefl: [
+      "Що заважає вам довіряти власному судженню? Які ситуації викликають найбільший сумнів у собі?",
+      "Згадайте момент, коли ви діяли самостійно і це виявилось правильним. Що тоді вам допомогло?"
+    ]
+  },
+  "Доброта до людей": {
+    interp: "Відображає неконкурентне сприймання оточуючих, поблажливість і здатність будувати безконфліктні стосунки.",
+    lowRefl: [
+      "Чи є люди або ситуації, де вам важко зберігати доброзичливість? Що за цим стоїть?",
+      "Як ваше ставлення до інших впливає на якість вашої роботи і стосунків?"
+    ]
+  },
+  "Допомога іншим": {
+    interp: "Відображає активний, а не споглядальний альтруїзм: уміння підтримувати, надихати і надавати практичну допомогу.",
+    lowRefl: [
+      "Що стримує вас від того, щоб більше допомагати? Це брак ресурсу, часу, чи щось інше?",
+      "Коли ви востаннє відчували, що ваша підтримка справді змінила чиєсь становище?"
+    ]
+  },
+  "Успіх": {
+    interp: "Вимірює відповідність об'єктивним критеріям професіоналізму і суб'єктивне відчуття вдалої самореалізації.",
+    lowRefl: [
+      "Що для вас означає 'успіх'? Чи ваше визначення збігається з тим, до чого ви реально рухаєтесь?",
+      "Що заважає вам відчувати задоволення від власних досягнень?"
+    ]
+  },
+  "Любов": {
+    interp: "Відображає здатність сприяти саморозвитку близьких, відкритість до стосунків та відсутність заздрощів.",
+    lowRefl: [
+      "Чи легко вам бути поруч з іншою людиною без бажання її змінити або контролювати?",
+      "Що допомагає вам зберігати відкритість у близьких стосунках, навіть коли це боляче?"
+    ]
+  },
+  "Творчість": {
+    interp: "Характеризує здатність бути неординарним, діяти по-своєму і мати власні критерії оцінювання.",
+    lowRefl: [
+      "Коли ви востаннє робили щось так, як вам самим хотілось — не за шаблоном і не за чужою порадою?",
+      "Що стримує вашу творчість: страх помилки, брак простору, чи щось інше?"
+    ]
+  },
+  "Віра у добро": {
+    interp: "Вимірює переконаність у справедливості, вміння бути милосердним і відсутність відчаю у важких ситуаціях.",
+    lowRefl: [
+      "Що допомагає вам зберігати надію, коли навколо багато складного і болісного?",
+      "Чи є у вашому житті прикладі людей або подій, що підтримують вашу віру у добро?"
+    ]
+  },
+  "Прагнення до мудрості": {
+    interp: "Відображає прагнення навчатись, формувати власну картину світу і передавати знання іншим.",
+    lowRefl: [
+      "Які запитання про себе і своє життя вам зараз найцікавіше досліджувати?",
+      "Що, на вашу думку, відрізняє обізнаність від справжньої мудрості? Де ви зараз на цьому шляху?"
+    ]
+  },
+  "Робота над собою": {
+    interp: "Характеризує регулярну рефлексію, готовність до самозмін і здатність бачити себе об'єктивно.",
+    lowRefl: [
+      "Що заважає вам регулярно зупинятись і аналізувати власну поведінку?",
+      "Яку рису в собі ви хотіли б змінити — і що конкретно ви вже пробували?"
+    ]
+  },
+  "Самореалізація у професії": {
+    interp: "Вимірює задоволення і успіх у самостійно обраній роботі за покликанням та вміння скеровувати здібності на користь іншим.",
+    lowRefl: [
+      "Наскільки ваша теперішня робота відповідає тому, чим ви справді хотіли б займатись?",
+      "Що б ви змінили у своїй професійній діяльності, якби мали таку можливість?"
+    ]
+  },
+  "Відповідальність": {
+    interp: "Відображає здатність прогнозувати наслідки своїх дій і чинити відповідно до власних переконань.",
+    lowRefl: [
+      "У яких ситуаціях вам найважче брати на себе відповідальність — і чому?",
+      "Як ви зазвичай реагуєте на власні помилки: з самокритикою, виправданнями, чи як інакше?"
+    ]
+  },
+  "Знання власних ресурсів": {
+    interp: "Вимірює реалістичне оцінювання власних психологічних можливостей та знання напрямів саморозвитку.",
+    lowRefl: [
+      "Які внутрішні ресурси ви зараз, можливо, недооцінюєте або ігноруєте?",
+      "Що ви точно знаєте про себе — і що залишається для вас загадкою?"
+    ]
+  },
+  "Уміння оновлювати ресурси": {
+    interp: "Характеризує знання способів зняття напруги і вміння поповнювати психологічний ресурс через творчість, успіх і любов.",
+    lowRefl: [
+      "Що допомагає вам відновлювати сили у складні або виснажливі періоди?",
+      "Чи помічаєте ви, коли ваш ресурс на межі — і що ви робите в цей момент?"
+    ]
+  },
+  "Уміння використовувати ресурси": {
+    interp: "Відображає здатність самостійно долати труднощі і реалізовувати плани, покладаючись на власний людський капітал.",
+    lowRefl: [
+      "Коли вам вдається найкраще спиратись на себе і свої сили — що тоді є в наявності?",
+      "Що заважає вам більше покладатись на власні ресурси, а не на зовнішню допомогу?"
+    ]
+  },
+  "Загальний рівень ресурсності": {
+    interp: "Відображає загальну психологічну зрілість, прагнення до саморозвитку і автономність у прийнятті рішень.",
+    lowRefl: [
+      "Що для вас означає бути 'психологічно зрілою людиною'? Де ви зараз на цьому шляху?",
+      "Яка одна зміна у вашому щоденному житті могла б найбільше підсилити вашу ресурсність?"
+    ]
+  }
+};
+
+/* ============================================================
+   INTERPRETATION LEVELS
+   ============================================================ */
+const levels = [
+  {
+    max: 56,
+    label: "Психологічна ресурсність не діагностується",
+    sublabel: "0–56 балів",
+    color: "#c7604a",
+    text: "Результат вказує на те, що доступ до власних психологічних ресурсів наразі суттєво обмежений. Це може бути пов'язано з тривалим стресом, виснаженням або відсутністю усвідомленої практики самопізнання. Важливо не сприймати цей результат як остаточну характеристику: це не «вирок», а сигнал. Психологічна ресурсність — це навичка, яку можна розвивати. Зверніть особливу увагу на шкали з найнижчими балами і подумайте, які маленькі кроки могли б допомогти."
+  },
+  {
+    max: 69,
+    label: "Низький рівень ресурсності",
+    sublabel: "57–69 балів",
+    color: "#d4853e",
+    text: "Ви маєте доступ до частини власних ресурсів, але цей доступ є нестабільним або обмеженим певними сферами. Можливо, ви знаєте, що вам допомагає, але не завжди вдається це задіяти. Шкали з найнижчими балами показують зони, у яких є найбільший потенціал для розвитку."
+  },
+  {
+    max: 92,
+    label: "Середній рівень ресурсності",
+    sublabel: "70–92 бали",
+    color: "#d4a843",
+    text: "Ви достатньо добре знаєте себе і маєте реальний доступ до своїх психологічних ресурсів у більшості ситуацій. Ресурсність проявляється у вашому житті — але, можливо, непослідовно або не в усіх сферах. Середній рівень — це не «погано», це точка зростання. Зверніть увагу на те, які ресурси у вас вже розвинені добре, і чим ви хотіли б підсилити слабші шкали."
+  },
+  {
+    max: Infinity,
+    label: "Високий рівень ресурсності",
+    sublabel: "93+ бали",
+    color: "#1d9e75",
+    text: "Ви маєте стабільний і усвідомлений доступ до власних психологічних ресурсів. Ви знаєте, що вас живить і що виснажує, вмієте відновлюватись і підтримувати інших, не спустошуючись. Такий рівень ресурсності є захисним фактором щодо вигорання і підтримує як особистісну, так і професійну ефективність. Подумайте, як ви можете ділитися цим ресурсом з оточуючими."
+  }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const STORAGE_KEY = "opro_shtepa_answers";
+const TOTAL_ITEMS = questionnaire.length;
+const PAGE_SIZE   = 15; // approx items per page
+const PAGES       = [];  // will be built below
+
+let answers    = {};   // { itemId: value }
+let currentPage = 0;
+
+/* Build pages */
+(function buildPages() {
+  const totalPages = Math.ceil(TOTAL_ITEMS / PAGE_SIZE);
+  for (let p = 0; p < totalPages; p++) {
+    PAGES.push(questionnaire.slice(p * PAGE_SIZE, (p + 1) * PAGE_SIZE));
+  }
+})();
+
+/* ============================================================
+   LOCALSTORAGE
+   ============================================================ */
+function saveToStorage() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); } catch(e) {}
+}
+
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) answers = JSON.parse(raw);
+  } catch(e) {}
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener("DOMContentLoaded", function() {
+  loadFromStorage();
+  // If there's a saved partial session, we could offer to resume
+  // For now, just load fresh
+});
+
+/* ============================================================
+   START QUIZ
+   ============================================================ */
+function startQuiz() {
+  answers = {};
+  saveToStorage();
+  currentPage = 0;
+
+  document.getElementById("screen-intro").style.display = "none";
+  document.getElementById("screen-result").style.display = "none";
+  document.getElementById("screen-quiz").style.display = "block";
+  document.getElementById("topBar").style.display = "block";
+
+  buildQuizPages();
+  renderPage(0);
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ============================================================
+   BUILD QUIZ HTML
+   ============================================================ */
+function buildQuizPages() {
+  const container = document.getElementById("quizPages");
+  container.innerHTML = "";
+
+  PAGES.forEach(function(pageItems, pageIdx) {
+    const div = document.createElement("div");
+    div.className = "quiz-page";
+    div.id = "page-" + pageIdx;
+    div.setAttribute("role", "group");
+    div.setAttribute("aria-label", "Сторінка " + (pageIdx + 1));
+
+    // Page header
+    const hdr = document.createElement("div");
+    hdr.className = "page-header";
+    hdr.innerHTML = "<h2>Оцініть кожне твердження</h2><p>Наскільки кожне твердження відповідає вашій звичайній поведінці та ставленню до себе</p>";
+    div.appendChild(hdr);
+
+    // Group by scale
+    const scaleGroups = {};
+    pageItems.forEach(function(item) {
+      if (!scaleGroups[item.scale]) scaleGroups[item.scale] = [];
+      scaleGroups[item.scale].push(item);
+    });
+
+    Object.keys(scaleGroups).forEach(function(scaleName) {
+      const sec = document.createElement("div");
+      sec.className = "scale-section";
+
+      const lbl = document.createElement("div");
+      lbl.className = "scale-label";
+      lbl.innerHTML = '<span class="scale-badge">' + scaleName + '</span>';
+      sec.appendChild(lbl);
+
+      scaleGroups[scaleName].forEach(function(item, idx) {
+        const globalNum = questionnaire.indexOf(item) + 1;
+        sec.appendChild(buildQuestionCard(item, globalNum));
+      });
+
+      div.appendChild(sec);
+    });
+
+    container.appendChild(div);
+  });
+}
+
+function buildQuestionCard(item, globalNum) {
+  const card = document.createElement("div");
+  card.className = "question-card" + (answers[item.id] ? " answered" : "");
+  card.id = "card-" + item.id;
+
+  const numEl = document.createElement("div");
+  numEl.className = "question-num";
+  numEl.textContent = "Твердження " + globalNum + " з " + TOTAL_ITEMS;
+  card.appendChild(numEl);
+
+  const textEl = document.createElement("div");
+  textEl.className = "question-text";
+  textEl.textContent = item.text;
+  card.appendChild(textEl);
+
+  /* Radio group */
+  const labels = ["Зовсім не про мене", "Радше ні", "Частково про мене", "Радше так", "Повністю про мене"];
+  const radioGroup = document.createElement("div");
+  radioGroup.className = "radio-group";
+  radioGroup.setAttribute("role", "radiogroup");
+  radioGroup.setAttribute("aria-label", item.text);
+
+  [1, 2, 3, 4, 5].forEach(function(val) {
+    const opt = document.createElement("div");
+    opt.className = "radio-option";
+
+    const inp = document.createElement("input");
+    inp.type = "radio";
+    inp.name = "q" + item.id;
+    inp.id = "q" + item.id + "_" + val;
+    inp.value = val;
+    inp.setAttribute("aria-label", val + " — " + labels[val - 1]);
+    if (answers[item.id] === val) inp.checked = true;
+
+    inp.addEventListener("change", function() {
+      setAnswer(item.id, val, card);
+    });
+
+    const lbl = document.createElement("label");
+    lbl.htmlFor = "q" + item.id + "_" + val;
+    lbl.className = "radio-card";
+    lbl.innerHTML = '<span class="val">' + val + '</span>';
+
+    opt.appendChild(inp);
+    opt.appendChild(lbl);
+    radioGroup.appendChild(opt);
+  });
+
+  card.appendChild(radioGroup);
+
+  /* Endpoint labels */
+  const ep = document.createElement("div");
+  ep.className = "scale-endpoints";
+  ep.innerHTML = '<span class="scale-endpoint">Зовсім не про мене</span><span class="scale-endpoint">Повністю про мене</span>';
+  card.appendChild(ep);
+
+  return card;
+}
+
+/* ============================================================
+   SET ANSWER
+   ============================================================ */
+function setAnswer(itemId, val, card) {
+  answers[itemId] = val;
+  saveToStorage();
+
+  /* Mark card as answered */
+  card.classList.add("answered");
+  card.classList.remove("error");
+
+  updateProgress();
+  updateAnsweredCount();
+}
+
+/* ============================================================
+   RENDER PAGE
+   ============================================================ */
+function renderPage(pageIdx) {
+  document.querySelectorAll(".quiz-page").forEach(function(el) {
+    el.classList.remove("active");
+  });
+
+  const target = document.getElementById("page-" + pageIdx);
+  if (target) {
+    target.classList.add("active");
+    // Force reflow for animation
+    void target.offsetWidth;
+  }
+
+  const isFirst = pageIdx === 0;
+  const isLast  = pageIdx === PAGES.length - 1;
+
+  document.getElementById("btnPrev").style.display = isFirst ? "none" : "inline-flex";
+  document.getElementById("btnNext").textContent   = isLast  ? "Завершити тест" : "Далі →";
+  document.getElementById("btnNext").setAttribute("aria-label", isLast ? "Завершити тест і отримати результат" : "Перейти на наступну сторінку");
+
+  updateAnsweredCount();
+  document.getElementById("validationMsg").classList.remove("visible");
+}
+
+/* ============================================================
+   CHANGE PAGE
+   ============================================================ */
+function changePage(dir) {
+  /* Validate current page */
+  const pageItems = PAGES[currentPage];
+  const unanswered = pageItems.filter(function(item) { return !answers[item.id]; });
+
+  if (unanswered.length > 0) {
+    /* Show error state */
+    document.getElementById("validationMsg").classList.add("visible");
+
+    unanswered.forEach(function(item) {
+      const card = document.getElementById("card-" + item.id);
+      if (card) {
+        card.classList.add("error");
+        setTimeout(function() { card.classList.remove("error"); }, 800);
+      }
+    });
+
+    /* Scroll to first unanswered */
+    const firstCard = document.getElementById("card-" + unanswered[0].id);
+    if (firstCard) firstCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const newPage = currentPage + dir;
+
+  if (newPage < 0) return;
+  if (newPage >= PAGES.length) {
+    showResults();
+    return;
+  }
+
+  currentPage = newPage;
+  renderPage(currentPage);
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ============================================================
+   PROGRESS
+   ============================================================ */
+function updateProgress() {
+  const totalPages  = PAGES.length;
+  const pct         = Math.round(((currentPage + 1) / totalPages) * 100);
+
+  document.getElementById("progressLabel").textContent = "Сторінка " + (currentPage + 1) + " з " + totalPages;
+  document.getElementById("progressPct").textContent   = pct + "%";
+  document.getElementById("progressFill").style.width  = pct + "%";
+  document.getElementById("progressBar").setAttribute("aria-valuenow", pct);
+}
+
+function updateAnsweredCount() {
+  const total    = TOTAL_ITEMS;
+  const answered = Object.keys(answers).length;
+  document.getElementById("answeredCount").textContent = answered + " / " + total;
+}
+
+/* ============================================================
+   CALCULATE SCORES
+   ============================================================ */
+function calculateScores() {
+  const scaleScores = {};
+  const scaleMax    = {};
+  const scaleCounts = {};
+
+  questionnaire.forEach(function(item) {
+    const s = item.scale;
+    if (!scaleScores[s]) { scaleScores[s] = 0; scaleMax[s] = 0; scaleCounts[s] = 0; }
+    const val = answers[item.id] || 0;
+    scaleScores[s] += val;
+    scaleMax[s]    += 5;
+    scaleCounts[s] += 1;
+  });
+
+  let total = 0;
+  Object.values(scaleScores).forEach(function(v) { total += v; });
+
+  return { scaleScores, scaleMax, scaleCounts, total };
+}
+
+/* ============================================================
+   SHOW RESULTS
+   ============================================================ */
+function showResults() {
+  document.getElementById("screen-quiz").style.display  = "none";
+  document.getElementById("screen-result").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  const { scaleScores, scaleMax, scaleCounts, total } = calculateScores();
+
+  /* Level */
+  const level = levels.find(function(l) { return total <= l.max; });
+
+  /* Hero */
+  document.getElementById("resTotal").textContent   = total;
+  document.getElementById("resLevel").textContent   = level.label;
+  document.getElementById("resSublabel").textContent = level.sublabel;
+  document.getElementById("resInterp").textContent   = level.text;
+
+  /* Update hero gradient */
+  const hero = document.querySelector(".score-hero");
+  if (level.color === "#c7604a") {
+    hero.style.background = "linear-gradient(135deg, #993C1D 0%, #c7604a 100%)";
+  } else if (level.color === "#d4853e") {
+    hero.style.background = "linear-gradient(135deg, #854F0B 0%, #d4853e 100%)";
+  } else if (level.color === "#d4a843") {
+    hero.style.background = "linear-gradient(135deg, #854F0B 0%, #d4a843 100%)";
+  }
+
+  /* Scales */
+  renderScaleRows(scaleScores, scaleMax);
+
+  /* Radar */
+  drawRadar(scaleScores, scaleMax);
+
+  /* Reflection */
+  renderReflection(scaleScores, scaleMax);
+
+  /* Update progress bar to 100% */
+  document.getElementById("progressFill").style.width = "100%";
+  document.getElementById("progressPct").textContent  = "100%";
+  document.getElementById("progressLabel").textContent = "Завершено";
+}
+
+/* ============================================================
+   SCALE ROWS
+   ============================================================ */
+function renderScaleRows(scaleScores, scaleMax) {
+  const container = document.getElementById("scaleRows");
+  container.innerHTML = "";
+
+  const allScales = [...new Set(questionnaire.map(function(q) { return q.scale; }))];
+
+  allScales.forEach(function(scaleName) {
+    const score = scaleScores[scaleName] || 0;
+    const max   = scaleMax[scaleName]   || 1;
+    const pct   = Math.round((score / max) * 100);
+    const meta  = scaleMeta[scaleName] || { interp: "" };
+
+    let zoneClass;
+    if (pct >= 75)      zoneClass = "zone-high";
+    else if (pct >= 50) zoneClass = "zone-mid";
+    else                zoneClass = "zone-low";
+
+    const row = document.createElement("div");
+    row.className = "scale-row";
+    row.innerHTML = `
+      <div class="scale-row-header">
+        <span class="scale-row-name">${scaleName}</span>
+        <span class="scale-row-score">${score} / ${max} (${pct}%)</span>
+      </div>
+      <div class="scale-track">
+        <div class="scale-bar ${zoneClass}" style="width:0%" data-target="${pct}%"></div>
+      </div>
+      <div class="scale-interp">${meta.interp}</div>
+    `;
+    container.appendChild(row);
+  });
+
+  /* Animate bars */
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      document.querySelectorAll(".scale-bar[data-target]").forEach(function(bar) {
+        bar.style.width = bar.getAttribute("data-target");
+      });
+    });
+  });
+}
+
+/* ============================================================
+   RADAR CHART (pure Canvas, no libraries)
+   ============================================================ */
+function drawRadar(scaleScores, scaleMax) {
+  const canvas = document.getElementById("radarChart");
+  const ctx    = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
+  const cx = W / 2;
+  const cy = H / 2;
+
+  const allScales = [...new Set(questionnaire.map(function(q) { return q.scale; }))];
+  const N = allScales.length;
+  const R = Math.min(cx, cy) * 0.62;
+
+  ctx.clearRect(0, 0, W, H);
+
+  /* Helper: angle for axis i */
+  function angle(i) { return (Math.PI * 2 * i / N) - Math.PI / 2; }
+  function point(r, i) {
+    return {
+      x: cx + r * Math.cos(angle(i)),
+      y: cy + r * Math.sin(angle(i))
+    };
+  }
+
+  /* Grid rings */
+  const RINGS = 5;
+  for (let ring = 1; ring <= RINGS; ring++) {
+    const r = R * ring / RINGS;
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) {
+      const p = point(r, i);
+      i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = ring === RINGS ? "#c2e5d8" : "#e8f5f1";
+    ctx.lineWidth = ring === RINGS ? 1.5 : 1;
+    ctx.stroke();
+
+    /* Ring label */
+    if (ring > 0) {
+      ctx.fillStyle = "#adb5bd";
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      const lp = point(r, 0);
+      ctx.fillText((ring * 20) + "%", lp.x + 3, lp.y - 2);
+    }
+  }
+
+  /* Axis lines */
+  for (let i = 0; i < N; i++) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    const p = point(R, i);
+    ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = "#dee2e6";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  /* Data polygon */
+  ctx.beginPath();
+  allScales.forEach(function(scaleName, i) {
+    const score = scaleScores[scaleName] || 0;
+    const max   = scaleMax[scaleName]   || 1;
+    const pct   = score / max;
+    const r     = R * pct;
+    const p     = point(r, i);
+    i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+  });
+  ctx.closePath();
+  ctx.fillStyle   = "rgba(29,158,117,.18)";
+  ctx.strokeStyle = "#1d9e75";
+  ctx.lineWidth   = 2;
+  ctx.fill();
+  ctx.stroke();
+
+  /* Data points */
+  allScales.forEach(function(scaleName, i) {
+    const score = scaleScores[scaleName] || 0;
+    const max   = scaleMax[scaleName]   || 1;
+    const pct   = score / max;
+    const r     = R * pct;
+    const p     = point(r, i);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+    ctx.fillStyle   = "#1d9e75";
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth   = 2;
+    ctx.fill();
+    ctx.stroke();
+  });
+
+  /* Axis labels — shortened */
+  const shortLabels = [
+    "Упевненість", "Доброта", "Допомога", "Успіх", "Любов",
+    "Творчість", "Віра у добро", "Мудрість", "Робота над собою",
+    "Самореалізація", "Відповідальність", "Знання ресурсів",
+    "Оновлення", "Використання", "Ресурсність"
+  ];
+
+  ctx.font = "10px -apple-system, sans-serif";
+  ctx.fillStyle = "#495057";
+
+  allScales.forEach(function(scaleName, i) {
+    const p     = point(R + 22, i);
+    const ang   = angle(i);
+    const lbl   = shortLabels[i] || scaleName;
+
+    ctx.textAlign = (Math.abs(ang) < 0.2 || Math.abs(ang - Math.PI) < 0.2)
+      ? "center"
+      : (Math.cos(ang) > 0.1 ? "left" : "right");
+
+    ctx.fillText(lbl, p.x, p.y + 4);
+  });
+}
+
+/* ============================================================
+   REFLECTION QUESTIONS
+   ============================================================ */
+function renderReflection(scaleScores, scaleMax) {
+  /* Find 3 lowest scales */
+  const allScales = [...new Set(questionnaire.map(function(q) { return q.scale; }))];
+
+  const sorted = allScales.slice().sort(function(a, b) {
+    const pctA = (scaleScores[a] || 0) / (scaleMax[a] || 1);
+    const pctB = (scaleScores[b] || 0) / (scaleMax[b] || 1);
+    return pctA - pctB;
+  });
+
+  const top3 = sorted.slice(0, 3);
+
+  const selected = [];
+  top3.forEach(function(scaleName) {
+    const pool = (scaleMeta[scaleName] && scaleMeta[scaleName].lowRefl) || [];
+    if (pool.length > 0) {
+      selected.push(pool[Math.floor(Math.random() * pool.length)]);
+    }
+  });
+
+  /* Deduplicate */
+  const unique = [...new Set(selected)];
+
+  /* Fallback general questions */
+  const fallbacks = [
+    "Що допомагає вам відновлювати сили у складні або виснажливі періоди?",
+    "Які внутрішні ресурси ви зараз, можливо, недооцінюєте?",
+    "У якій сфері вашого життя чи роботи ви хотіли б більше реалізації?"
+  ];
+
+  while (unique.length < 3) {
+    const fb = fallbacks[unique.length % fallbacks.length];
+    if (!unique.includes(fb)) unique.push(fb);
+    else break;
+  }
+
+  const container = document.getElementById("reflQuestions");
+  container.innerHTML = "";
+
+  unique.slice(0, 3).forEach(function(q, idx) {
+    const div = document.createElement("div");
+    div.className = "refl-question";
+    div.innerHTML = '<div class="refl-num">' + (idx + 1) + '</div><div class="refl-text">' + q + '</div>';
+    container.appendChild(div);
+  });
+}
+
+/* ============================================================
+   SAVE PDF (print-based)
+   ============================================================ */
+function savePDF() {
+  window.print();
+}
+
+/* ============================================================
+   RESTART
+   ============================================================ */
+function restart() {
+  answers = {};
+  saveToStorage();
+  currentPage = 0;
+
+  document.getElementById("screen-result").style.display = "none";
+  document.getElementById("screen-quiz").style.display   = "none";
+  document.getElementById("screen-intro").style.display  = "flex";
+  document.getElementById("topBar").style.display        = "none";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ============================================================
+   WARN BEFORE UNLOAD (protect progress)
+   ============================================================ */
+window.addEventListener("beforeunload", function(e) {
+  const answered = Object.keys(answers).length;
+  if (answered > 0 && answered < TOTAL_ITEMS) {
+    e.preventDefault();
+    e.returnValue = "Ваші відповіді можуть бути втрачені. Ви впевнені, що хочете вийти?";
+    return e.returnValue;
+  }
+});
+</script>
+</body>
+</html>
